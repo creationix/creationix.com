@@ -14,7 +14,7 @@ image: /content/images/2016/11/IMG_20161115_073457.jpg
 <div class="puzzle">
 <div class="portrait"><img src="/portraits.webp" alt="Cartoon portrait of Tim Caswell"></div>
 <div class="stage">
-<canvas hidden tabindex="0" aria-label="Cube with six cartoon portraits of Tim. Drag or use arrow keys to spin. Press Home to reset the view."></canvas>
+<canvas hidden tabindex="0" aria-label="Cube with six cartoon portraits of Tim. Drag or use arrow keys to spin. Twist with two fingers to roll. Press Home to reset the view."></canvas>
 </div>
 <div class="controls" hidden>
 <span>Drag to spin</span>

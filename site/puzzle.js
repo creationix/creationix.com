@@ -173,8 +173,9 @@ const wake = layer('wake',912,800)
 const colors = ['#239fff','#ff514a','#ffbf19','#07d697','#a574ff','#ff842e']
 const corners = pieces.filter(({home:p}) => p.x*p.y*p.z)
 const particles = []
-let lastFrame, pending, drag
-let vx = 0, vy = 0
+const pointers = new Map()
+let lastFrame, pending, lastMove
+let vx = 0, vy = 0, roll = 0
 
 // Shed small curling currents from the silhouette. Coordinates span 456 x 400.
 function emit(flowX,flowY) {
@@ -227,56 +228,77 @@ function animate(now) {
   pending = null
   const dt = Math.min(.05,(now-lastFrame)/1000 || .016)
   lastFrame = now
-  if (drag && now-drag.timeStamp > 80) vx = vy = 0
-  if (!drag && (vx || vy)) {
+  if (pointers.size && now-lastMove > 80) vx = vy = roll = 0
+  if (!pointers.size && (vx || vy || roll)) {
     const decay = Math.exp(-4.6*dt)
-    if (!reduced.matches) spin(vx*(1-decay)/4.6,vy*(1-decay)/4.6)
+    const step = (1-decay)/4.6
+    if (!reduced.matches) spin(vx*step,vy*step,roll*step)
+    roll *= decay
     vx *= decay
     vy *= decay
-    if (reduced.matches || Math.hypot(vx,vy)<2) vx = vy = 0
+    if (reduced.matches || Math.hypot(vx,vy,roll)<2) vx = vy = roll = 0
   }
-  if (!reduced.matches && (turn || Math.hypot(vx,vy)>35)) {
+  if (!reduced.matches && (turn || Math.hypot(vx,vy,roll)>35)) {
     emit(vx*.15,vy*.15)
   }
   renderWake(dt)
-  if (particles.length || vx || vy) schedule()
+  if (particles.length || vx || vy || roll) schedule()
 }
 
-function spin(x,y) {
+function spin(x,y,twist=0) {
   // Screen Y increases downwards. Positive X rotation moves the near face down.
-  view = new DOMMatrix().rotate(y,x,0).multiply(view)
+  view = new DOMMatrix().rotate(y,x,-twist).multiply(view)
   draw(turn,angle)
 }
 canvas.onpointerdown = e => {
-  if (!e.isPrimary || e.button !== 0) return
-  vx = vy = 0
+  if (e.button !== 0 || pointers.size >= 2) return
+  vx = vy = roll = 0
   canvas.setPointerCapture(e.pointerId)
-  drag = e
+  pointers.set(e.pointerId,e)
+  lastMove = e.timeStamp
 }
 canvas.onpointermove = e => {
-  if (drag?.pointerId !== e.pointerId) return
-  const speed = 240/canvas.clientWidth
-  const dx = (e.clientX-drag.clientX)*speed, dy = (e.clientY-drag.clientY)*speed
-  const dt = Math.max(8,e.timeStamp-drag.timeStamp)
-  const rate = Math.min(1000/dt,540/Math.hypot(dx,dy))
-  vx = vx*.35 + dx*rate*.65
-  vy = vy*.35 + dy*rate*.65
-  drag = e
-  spin(dx,dy)
+  const prev = pointers.get(e.pointerId)
+  if (!prev) return
+  pointers.set(e.pointerId,e)
+  const dt = Math.max(8,e.timeStamp-lastMove)
+  lastMove = e.timeStamp
+  if (pointers.size === 2) {
+    // Signed angle about the other finger, continuous across ±180 degrees.
+    const [a,b] = pointers.values()
+    const pivot = a === e ? b : a
+    const x = prev.clientX-pivot.clientX, y = prev.clientY-pivot.clientY
+    const u = e.clientX-pivot.clientX, v = e.clientY-pivot.clientY
+    if (Math.min(Math.hypot(x,y), Math.hypot(u,v)) < 16) {
+      roll = 0
+      return
+    }
+    const twist = Math.atan2(x*v-y*u,x*u+y*v)*180/Math.PI
+    roll = roll*.35 + Math.max(-540,Math.min(540,twist*1000/dt))*.65
+    spin(0,0,twist)
+  } else {
+    const speed = 240/canvas.clientWidth
+    const dx = (e.clientX-prev.clientX)*speed, dy = (e.clientY-prev.clientY)*speed
+    const rate = Math.min(1000/dt,540/Math.hypot(dx,dy))
+    roll = 0
+    vx = vx*.35 + dx*rate*.65
+    vy = vy*.35 + dy*rate*.65
+    spin(dx,dy)
+  }
   if (!reduced.matches) schedule()
 }
-canvas.onlostpointercapture = e => {
-  if (!drag) return
-  if (reduced.matches || e.timeStamp-drag.timeStamp>80) vx = vy = 0
-  drag = null
-  schedule()
+function release(e) {
+  if (!pointers.delete(e.pointerId)) return
+  // Keep twist velocity between the two lifts unless the remaining finger drags.
+  if (e.type === 'pointercancel' || reduced.matches || e.timeStamp-lastMove>80) vx = vy = roll = 0
+  if (!pointers.size) schedule()
 }
-canvas.onpointercancel = () => { vx = vy = 0 }
+canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release
 canvas.onkeydown = e => {
   const delta = {ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-15],ArrowDown:[0,15],Home:[0,0]}[e.key]
   if (!delta) return
   e.preventDefault()
-  vx = vy = 0
+  vx = vy = roll = 0
   if (e.key === 'Home') {
     view = initial
     particles.length = 0
