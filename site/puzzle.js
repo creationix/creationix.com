@@ -6,6 +6,7 @@ const controls = puzzle.querySelector('.controls')
 const [scramble, solve] = controls.querySelectorAll('button')
 const gl = canvas.getContext('webgl2', { antialias: true })
 
+const zoom = .36, distance = 10
 function renderer() {
   const program = gl.createProgram()
   function shader(type, source) {
@@ -27,7 +28,7 @@ function renderer() {
     void main() {
       vec3 p = (transform * vec4(position, 1.)).xyz;
       point = p;
-      gl_Position = vec4(p.xy * scale, -p.z / 3., 1.);
+      gl_Position = vec4(p.xy * scale, -p.z / 4., 1. - p.z / ${distance.toFixed(1)});
       local = uv;
       origin = tile;
     }
@@ -89,13 +90,14 @@ function renderer() {
     gl.viewport(0,0,canvas.width,canvas.height)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     const moving = turn && rotation(turn, angle)
-    const zoom = .38
     gl.uniform2f(scale,zoom*canvas.height/canvas.width,zoom)
     pieces.forEach((piece,i) => {
       const pose = moving && inLayer(piece,turn) ? moving.multiply(piece.pose) : piece.pose
       gl.uniformMatrix4fv(transform,false,view.multiply(pose).toFloat32Array())
       gl.drawArrays(gl.TRIANGLES,i*36,36)
     })
+    bloom.clearRect(0,0,114,100)
+    bloom.drawImage(canvas,0,0,114,100)
   }
 }
 
@@ -125,6 +127,7 @@ function play(queue) {
       if (t < 1) {
         angle = 90*t*t*(3-2*t)
         draw(turn, angle)
+        schedule()
         requestAnimationFrame(frame)
         return
       }
@@ -155,28 +158,130 @@ scramble.onclick = () => {
 }
 solve.onclick = () => play(moves.splice(0).reverse().map(m => ({...m,direction:-m.direction})))
 
+// A small, blurred copy of the rendered colors blooms behind the sharp faces.
+function layer(name, width, height) {
+  const layer = document.createElement('canvas')
+  layer.className = name
+  layer.width = width
+  layer.height = height
+  layer.setAttribute('aria-hidden','true')
+  canvas.parentNode.append(layer)
+  return layer.getContext('2d')
+}
+const bloom = layer('bloom',114,100)
+const wake = layer('wake',912,800)
+const colors = ['#239fff','#ff514a','#ffbf19','#07d697','#a574ff','#ff842e']
+const corners = pieces.filter(({home:p}) => p.x*p.y*p.z)
+const particles = []
+let lastFrame, pending, drag
+let vx = 0, vy = 0
+
+// Shed small curling currents from the silhouette. Coordinates span 456 x 400.
+function emit(flowX,flowY) {
+  for (const {pose} of corners) {
+    const p = view.multiply(pose)
+    const k = 200 * zoom * 1.5 / (1 - 1.5*p.m43/distance)
+    const x = p.m41*k, y = -p.m42*k
+    if (Math.hypot(x,y) < 118 || particles.length >= 160) continue
+    const swirl = Math.random() * 2 - 1
+    particles.push({
+      x, y, vx: x*.55 - y*swirl + flowX, vy: y*.55 + x*swirl + flowY,
+      curl: swirl*6, life: .55 + Math.random()*.4,
+      color: colors[Math.floor(Math.random()*colors.length)]
+    })
+  }
+}
+
+function renderWake(dt) {
+  wake.setTransform(2,0,0,2,456,400)
+  wake.clearRect(-228,-200,456,400)
+  wake.lineCap = 'round'
+  for (let i = particles.length-1; i >= 0; i--) {
+    const p = particles[i]
+    p.life -= dt
+    if (p.life <= 0 || reduced.matches) {
+      particles.splice(i,1)
+      continue
+    }
+    const a = dt * (p.curl + 2*Math.sin((p.x+p.y)*.035))
+    const c = Math.cos(a)*Math.exp(-1.8*dt), s = Math.sin(a)*Math.exp(-1.8*dt)
+    const x = p.vx*c - p.vy*s, y = p.vx*s + p.vy*c
+    p.vx = x
+    p.vy = y
+    p.x += x*dt
+    p.y += y*dt
+    wake.globalAlpha = p.life
+    wake.strokeStyle = p.color
+    wake.lineWidth = 3*p.life
+    wake.beginPath()
+    wake.moveTo(p.x,p.y)
+    wake.quadraticCurveTo(p.x-x*.04,p.y-y*.04,p.x-x*.08-y*.003*p.curl,p.y-y*.08+x*.003*p.curl)
+    wake.stroke()
+  }
+}
+
+function schedule() {
+  if (!pending) pending = requestAnimationFrame(animate)
+}
+function animate(now) {
+  pending = null
+  const dt = Math.min(.05,(now-lastFrame)/1000 || .016)
+  lastFrame = now
+  if (drag && now-drag.timeStamp > 80) vx = vy = 0
+  if (!drag && (vx || vy)) {
+    const decay = Math.exp(-4.6*dt)
+    if (!reduced.matches) spin(vx*(1-decay)/4.6,vy*(1-decay)/4.6)
+    vx *= decay
+    vy *= decay
+    if (reduced.matches || Math.hypot(vx,vy)<2) vx = vy = 0
+  }
+  if (!reduced.matches && (turn || Math.hypot(vx,vy)>35)) {
+    emit(vx*.15,vy*.15)
+  }
+  renderWake(dt)
+  if (particles.length || vx || vy) schedule()
+}
+
 function spin(x,y) {
-  view = new DOMMatrix().rotate(-y,x,0).multiply(view)
+  // Screen Y increases downwards. Positive X rotation moves the near face down.
+  view = new DOMMatrix().rotate(y,x,0).multiply(view)
   draw(turn,angle)
 }
-let drag
 canvas.onpointerdown = e => {
   if (!e.isPrimary || e.button !== 0) return
+  vx = vy = 0
   canvas.setPointerCapture(e.pointerId)
   drag = e
 }
 canvas.onpointermove = e => {
   if (drag?.pointerId !== e.pointerId) return
   const speed = 240/canvas.clientWidth
-  spin((e.clientX-drag.clientX)*speed,(e.clientY-drag.clientY)*speed)
+  const dx = (e.clientX-drag.clientX)*speed, dy = (e.clientY-drag.clientY)*speed
+  const dt = Math.max(8,e.timeStamp-drag.timeStamp)
+  const rate = Math.min(1000/dt,540/Math.hypot(dx,dy))
+  vx = vx*.35 + dx*rate*.65
+  vy = vy*.35 + dy*rate*.65
   drag = e
+  spin(dx,dy)
+  if (!reduced.matches) schedule()
 }
-canvas.onlostpointercapture = () => { drag = null }
+canvas.onlostpointercapture = e => {
+  if (!drag) return
+  if (reduced.matches || e.timeStamp-drag.timeStamp>80) vx = vy = 0
+  drag = null
+  schedule()
+}
+canvas.onpointercancel = () => { vx = vy = 0 }
 canvas.onkeydown = e => {
   const delta = {ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-15],ArrowDown:[0,15],Home:[0,0]}[e.key]
   if (!delta) return
   e.preventDefault()
-  if (e.key === 'Home') view = initial
+  vx = vy = 0
+  if (e.key === 'Home') {
+    view = initial
+    particles.length = 0
+    renderWake(0)
+  }
   spin(...delta)
 }
 
