@@ -25,7 +25,7 @@ In [the original Revision](https://github.com/creationix/revision), I explored s
 
 [JSONito](https://jsonito.revision.site/playground) squeezes JSON into a smaller string. [Rex](https://rex.revision.site/) lets a document make decisions. [RX](https://github.com/creationix/rx) lets you read individual values without first decoding the whole document.
 
-[Compare the formats side by side](https://rex.revision.site/compare).
+[Inspect a document in RX Viewer](https://rx.run/) · [Compare the formats side by side](https://rex.revision.site/compare).
 
 </details>
 

@@ -30,8 +30,6 @@ Pass a turn around the couch in [Conquest](https://conquest.creationix.com/app/)
 
 ## From the notebook
 
-[Moving a live contest from SQL to Verso](https://revision.studio/devlog/starwright.md) · 2026
-
 [Solar Powered Workstation](/solar-powered-workstation/) · 2016
 
 [Moving from the City to the Country](/moving-from-the-city-to-the-country/) · 2016
