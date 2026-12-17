@@ -9,6 +9,12 @@ I’ve worked as a graphic designer and in construction. My favorite jobs on a h
 
 So why do I make software for a living? Of all the ways I like to make things, software is the most accessible to me. It also pays well, and I’ve got a large family to feed.
 
+## Making my own tools
+
+I get as much enjoyment out of building the tools as I do out of making things with them. Sometimes that means designing a [programming language](https://encantis.revision.site/learn/). Sometimes I just want to see how a change to a game feels on my phone while I’m sitting on the couch.
+
+That’s where [Revision Studio](https://revision.studio/) comes in. It’s my workshop for personal software and one of the tools I’ve built along the way. I used it to make this site, too.
+
 <h2 id="dotjs">The time my nine-year-old did the demo</h2>
 
 In 2015 the organizers of dotJS invited me to speak in Paris. They knew I had a habit of coming up with interesting projects and left the topic up to me. I decided to see if I could teach my nine-year-old son to program robots from a web browser.
@@ -40,12 +46,6 @@ Around that time I wrote [nvm](https://github.com/nvm-sh/nvm) to switch between 
 **2021** · I joined Vercel to work on the infrastructure that serves sites around the world. I built and ran services in Lua and Go.
 
 </div>
-
-## Making my own tools
-
-I get as much enjoyment out of building the tools as I do out of making things with them. Sometimes that means designing a [programming language](https://encantis.revision.site/learn/). Sometimes I just want to see how a change to a game feels on my phone while I’m sitting on the couch.
-
-That’s where [Revision Studio](https://revision.studio/) comes in. It’s my workshop for personal software and one of the tools I’ve built along the way. I used it to make this site, too.
 
 <h2 id="nodeconf">From NodeCamp to the campfire</h2>
 
