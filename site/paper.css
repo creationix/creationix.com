@@ -121,7 +121,7 @@ time {margin-left:auto;flex:none;letter-spacing:normal}
 article ul {padding-left:1.2em}
 article li + li {margin-top:.7em}
 
-#dotjs {scroll-margin-top:2rem}
+#dotjs, #nodeconf {scroll-margin-top:2rem}
 .robots {display:grid;grid-template-columns:32% 1fr;gap:5%;align-items:center;padding-top:42px}
 .robots img {width:100%}
 .robots h2 {margin:8px 0 12px}
@@ -131,3 +131,8 @@ article li + li {margin-top:.7em}
   .robots {grid-template-columns:1fr;gap:16px;padding-top:28px}
   .robots img {max-width:360px;justify-self:center}
 }
+
+.nodeconf {margin:1.5rem 0}
+.nodeconf div {display:grid;grid-template-columns:681fr 1023fr;gap:8px;background:#080808}
+.nodeconf img {width:100%;min-width:0}
+.nodeconf figcaption {margin-top:10px;font-size:14px;line-height:1.5;color:var(--soft)}

@@ -47,6 +47,25 @@ I get as much enjoyment out of building the tools as I do out of making things w
 
 That’s where [Revision Studio](https://revision.studio/) comes in. It’s my workshop for personal software and one of the tools I’ve built along the way. I used it to make this site, too.
 
+<h2 id="nodeconf">From NodeCamp to the campfire</h2>
+
+Back in 2010, I helped organize the original NodeCamp with Joyent and HP. A few years later I went to NodeConf at Walker Creek Ranch in California. That one really was camp, right down to the campfire.
+
+In between, we had a theater. On July 3, 2012, I stood on stage at the Imago Theatre in Portland, Oregon, to explain what happened when we tried swapping out the JavaScript engine in Node.js for LuaJIT.
+
+<figure class="nodeconf">
+<div>
+<img src="/content/images/2012/nodeconf-gasienica.jpg" width="681" height="1023" alt="Tim Caswell at the lectern with his laptop on the red stage at NodeConf">
+<img src="/content/images/2012/nodeconf-shaw.jpg" width="612" height="612" alt="The audience watching Tim present the Lessons Learned slide from his Luvit talk">
+</div>
+<figcaption>NodeConf 2012 · Portland, Oregon<br>
+<a href="https://www.flickr.com/photos/gasi/7534019004/">NodeConf 2012: Tim Caswell (@creationix)</a> by Daniel Gasienica and <a href="https://www.flickr.com/photos/dshaw/7495680166/">Luvit Lessons Learned with @creationix</a> by Dan Shaw. Both photos licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/2.0/">CC BY-NC-ND 2.0</a>.</figcaption>
+</figure>
+
+I called the talk [Porting Node: The Journey from Lake JavaScript to the Strait of Lua](https://github.com/creationix/nodeconf2012/blob/master/nodeconf2012.pdf). You can still compare the same little TCP server in [JavaScript](https://github.com/creationix/nodeconf2012/blob/master/tcp.js) and [Lua](https://github.com/creationix/nodeconf2012/blob/master/tcp.lua).
+
+That September I took the talk to [HuJS in Shanghai](https://github.com/jsconfcn/hujsconf/blob/master/schedule.js#L48-L62). In November I brought the slides to the Lua Workshop in Reston, Virginia, for [Building a Lua Based Platform (Luvit)](https://www.youtube.com/watch?v=W-UzlQrkbhA). Four years later I got to tell the story in Rio de Janeiro at LuaConf in [Bridging the Gap, Going from Node.js to Lua](https://www.youtube.com/watch?v=YNqrNmzzSZU).
+
 ## More recorded talks
 
 - [10 Weird Applications of Public Key Cryptography](https://www.youtube.com/watch?v=9EH3HQwnOHc) · UtahJS 2017
