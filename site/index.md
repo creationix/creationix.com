@@ -7,7 +7,7 @@ image: /content/images/2016/11/IMG_20161115_073457.jpg
 <div class="opening">
 <div>
 <p class="tagline">Software developer by trade,<br>creator by nature.</p>
-<p>I’m Tim, also known as <a href="https://github.com/creationix">@creationix</a>. I make things with code, wood and sunlight. Sometimes the most interesting part of a project is the tool I end up building along the way.</p>
+<p>I’m Tim, also known as <a href="/about/">@creationix</a>. I make things with code, wood and sunlight. Sometimes the most interesting part of a project is the tool I end up building along the way.</p>
 <p><a class="more" href="/projects/">Explore my projects →</a></p>
 </div>
 <figure><img src="/content/images/2016/11/IMG_20161115_073457.jpg" width="1344" height="1005" alt="Morning light through the trees beside a red shed"><figcaption>East Texas · November 2016</figcaption></figure>
