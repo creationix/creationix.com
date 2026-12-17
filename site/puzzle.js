@@ -6,7 +6,8 @@ const controls = puzzle.querySelector('.controls')
 const [scramble, solve] = controls.querySelectorAll('button')
 const gl = canvas.getContext('webgl2', { antialias: true })
 
-const zoom = .36, distance = 10
+const defaultZoom = .36, distance = 10
+let zoom = defaultZoom
 function renderer() {
   const program = gl.createProgram()
   function shader(type, source) {
@@ -183,7 +184,7 @@ function emit(flowX,flowY) {
     const p = view.multiply(pose)
     const k = 200 * zoom * 1.5 / (1 - 1.5*p.m43/distance)
     const x = p.m41*k, y = -p.m42*k
-    if (Math.hypot(x,y) < 118 || particles.length >= 160) continue
+    if (Math.hypot(x,y) < 118*zoom/defaultZoom || particles.length >= 160) continue
     const swirl = Math.random() * 2 - 1
     particles.push({
       x, y, vx: x*.55 - y*swirl + flowX, vy: y*.55 + x*swirl + flowY,
@@ -250,48 +251,66 @@ function spin(x,y,twist=0) {
   view = new DOMMatrix().rotate(y,x,-twist).multiply(view)
   draw(turn,angle)
 }
+// Sample both contacts together so opposite movements in a pinch cancel
+// before they can impart any rotational velocity.
+let previous, gestureFrame
+function sample() {
+  const [a,b] = pointers.values()
+  if (!b) return {x:a.clientX, y:a.clientY, time:a.timeStamp}
+  const x = b.clientX-a.clientX, y = b.clientY-a.clientY
+  return {
+    x:(a.clientX+b.clientX)/2, y:(a.clientY+b.clientY)/2,
+    span:Math.hypot(x,y), angle:Math.atan2(y,x),
+    time:Math.max(a.timeStamp,b.timeStamp)
+  }
+}
+
+function applyGesture() {
+  gestureFrame = null
+  const current = sample()
+  const speed = 240/canvas.clientWidth
+  const dx = (current.x-previous.x)*speed, dy = (current.y-previous.y)*speed
+  let twist = 0
+  if (current.span >= 16 && previous.span >= 16) {
+    const delta = current.angle-previous.angle
+    twist = Math.atan2(Math.sin(delta),Math.cos(delta))*180/Math.PI
+    zoom = Math.min(defaultZoom*1.35, Math.max(defaultZoom*.6, zoom*current.span/previous.span))
+  }
+  const dt = Math.max(8,current.time-lastMove)
+  const rate = Math.min(1000/dt,540/Math.hypot(dx,dy,twist))
+  vx = vx*.35 + dx*rate*.65
+  vy = vy*.35 + dy*rate*.65
+  roll = pointers.size === 2 ? roll*.35 + twist*rate*.65 : 0
+  lastMove = current.time
+  previous = current
+  spin(dx,dy,twist)
+  if (!reduced.matches) schedule()
+}
+
 canvas.onpointerdown = e => {
   if (e.button !== 0 || pointers.size >= 2) return
   vx = vy = roll = 0
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId,e)
+  previous = sample()
   lastMove = e.timeStamp
 }
 canvas.onpointermove = e => {
-  const prev = pointers.get(e.pointerId)
-  if (!prev) return
+  if (!pointers.has(e.pointerId)) return
   pointers.set(e.pointerId,e)
-  const dt = Math.max(8,e.timeStamp-lastMove)
-  lastMove = e.timeStamp
-  if (pointers.size === 2) {
-    // Signed angle about the other finger, continuous across ±180 degrees.
-    const [a,b] = pointers.values()
-    const pivot = a === e ? b : a
-    const x = prev.clientX-pivot.clientX, y = prev.clientY-pivot.clientY
-    const u = e.clientX-pivot.clientX, v = e.clientY-pivot.clientY
-    if (Math.min(Math.hypot(x,y), Math.hypot(u,v)) < 16) {
-      roll = 0
-      return
-    }
-    const twist = Math.atan2(x*v-y*u,x*u+y*v)*180/Math.PI
-    roll = roll*.35 + Math.max(-540,Math.min(540,twist*1000/dt))*.65
-    spin(0,0,twist)
-  } else {
-    const speed = 240/canvas.clientWidth
-    const dx = (e.clientX-prev.clientX)*speed, dy = (e.clientY-prev.clientY)*speed
-    const rate = Math.min(1000/dt,540/Math.hypot(dx,dy))
-    roll = 0
-    vx = vx*.35 + dx*rate*.65
-    vy = vy*.35 + dy*rate*.65
-    spin(dx,dy)
-  }
-  if (!reduced.matches) schedule()
+  if (pointers.size === 1) applyGesture()
+  else if (!gestureFrame) gestureFrame = requestAnimationFrame(applyGesture)
 }
 function release(e) {
-  if (!pointers.delete(e.pointerId)) return
-  // Keep twist velocity between the two lifts unless the remaining finger drags.
+  if (!pointers.has(e.pointerId)) return
+  if (gestureFrame) {
+    cancelAnimationFrame(gestureFrame)
+    applyGesture()
+  }
+  pointers.delete(e.pointerId)
   if (e.type === 'pointercancel' || reduced.matches || e.timeStamp-lastMove>80) vx = vy = roll = 0
-  if (!pointers.size) schedule()
+  if (pointers.size) previous = sample()
+  else schedule()
 }
 canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release
 canvas.onkeydown = e => {
@@ -300,6 +319,7 @@ canvas.onkeydown = e => {
   e.preventDefault()
   vx = vy = roll = 0
   if (e.key === 'Home') {
+    zoom = defaultZoom
     view = initial
     particles.length = 0
     renderWake(0)
