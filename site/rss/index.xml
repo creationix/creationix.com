@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Creationix Creations</title>
+<link>https://creationix.com/</link>
+<description>Tim Caswell’s writing on software and life in the country.</description>
+<item>
+<title>Solar Powered Workstation</title>
+<link>https://creationix.com/solar-powered-workstation/</link>
+<guid isPermaLink="false">f9d321fe-a6dc-4e53-abad-6b3e5f87bbfe</guid>
+<pubDate>Sat, 03 Dec 2016 02:38:21 GMT</pubDate>
+<description>Building a small solar system for a workstation.</description>
+</item>
+<item>
+<title>Moving from the City to the Country</title>
+<link>https://creationix.com/moving-from-the-city-to-the-country/</link>
+<guid isPermaLink="false">073da671-831d-44d9-98a7-031e998866bf</guid>
+<pubDate>Mon, 07 Nov 2016 02:05:22 GMT</pubDate>
+<description>Five years on a wooded lot at the end of a country road.</description>
+</item>
+</channel></rss>
