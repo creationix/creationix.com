@@ -32,7 +32,7 @@ h3 {margin:21px 0 10px}
 h3 span {transform:rotate(-45deg);float:right;font:22px DM,sans-serif}
 img {max-width:100%;height:auto}
 article p img {display:block;margin:1.6em auto;border-radius:8px}
-.date,time,.hint {font:14px ui-monospace,monospace;color:var(--soft)}
+.date,time {font:14px ui-monospace,monospace;color:var(--soft)}
 .date:empty {display:none}
 details {border-top:1px solid var(--rule)}
 summary {cursor:pointer;margin:0;padding:1.1rem 0}
@@ -52,16 +52,19 @@ em {font-style:normal}
 .primary:hover {background:#193cc0;color:white;text-decoration:none}
 .primary span {font:22px/1 Arial}
 .puzzle {
-  position:relative;grid-area:1/2/3/3;align-self:center;padding:0;border:none;cursor:pointer;
+  grid-area:1/2/3/3;align-self:center;min-width:0;
   background:radial-gradient(circle,#8795ad63 1px,transparent 1.1px) center/18px 18px;
 }
-.assembly {display:block;width:100%}
-.assembly g[style] {transform:translate(var(--x),var(--y));transition:transform .55s cubic-bezier(.22,.8,.23,1)}
-[aria-pressed=true] g[style] {transform:none}
-@media(prefers-reduced-motion:reduce){.assembly g[style]{transition:none}}
-.hint {position:absolute;bottom:2%;right:2%;border:1px solid var(--rule);background:var(--paper);padding:6px 12px;border-radius:24px;font-size:12px}
-.hint::before {content:'⤢ ';font-size:16px}
-.puzzle:hover .hint {border-color:var(--blue);color:var(--blue)}
+.portrait {width:72%;margin:auto;aspect-ratio:1;overflow:hidden;border-radius:50%}
+.portrait img {width:300%;max-width:none}
+.puzzle canvas {width:100%;aspect-ratio:1.14;touch-action:none;cursor:grab;vertical-align:middle}
+.puzzle canvas:active {cursor:grabbing}
+.controls:not([hidden]) {display:flex;align-items:center;justify-content:center;gap:8px}
+.controls {background:var(--paper);padding-top:8px;font:13px ui-monospace,monospace;color:var(--soft)}
+.controls span {margin-right:6px}
+.controls button {border:1px solid var(--rule);border-radius:24px;background:var(--paper);color:var(--ink);padding:0 15px;min-height:42px;cursor:pointer;font:600 15px DM,sans-serif}
+.controls button:hover:enabled {border-color:var(--blue);color:var(--blue)}
+.controls button:disabled {opacity:.5;cursor:default}
 section {grid-column:1/-1;margin-top:55px;border-top:1px solid var(--rule)}
 .heading {margin:32px 0 28px}
 .heading h2 {margin:0}
@@ -90,7 +93,8 @@ time {margin-left:auto;flex:none;letter-spacing:normal}
   .actions {margin-top:24px;font-size:15px;gap:20px}
   .primary {gap:10px;padding:11px 16px}
   .puzzle {display:block;width:min(100%,460px);margin:32px auto 0}
-  .hint {font-size:11px;right:0;bottom:0;padding:4px 8px}
+  .controls {font-size:12px}
+  .controls button {padding:0 11px}
   section {margin-top:35px}
   .heading {margin:24px 0;gap:8px}
   .heading h2 {font-size:clamp(21px,6vw,28px)}

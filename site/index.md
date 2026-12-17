@@ -11,84 +11,15 @@ image: /content/images/2016/11/IMG_20161115_073457.jpg
 <div class="actions"><a class="primary" href="/projects/">Explore projects <span>→</span></a><a href="/about/">More about me</a></div>
 </div>
 
-<button class="puzzle" type="button" aria-label="Assemble the cube" aria-pressed="false">
-<svg class="assembly" viewBox="0 0 520 462" xmlns="http://www.w3.org/2000/svg" stroke="#172138" stroke-width="2" stroke-linejoin="round" fill="none">
-<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke-width="1" stroke="#8795b2"/></pattern></defs>
-<path d="M260 255 422 346 260 438 98 346Z" fill="url(#hatch)" stroke="none"/>
-<g stroke="#6f7e99" stroke-width="1.2" stroke-dasharray="5 5">
-<path d="M260 14V449M25 98 495 364M25 364 495 98M122 104V359M398 104V359M54 270 260 387 466 270M54 192 260 75 466 192"/>
-</g>
-<path stroke-width="1.5" d="M40 89h14m-7-7v14M466 89h14m-7-7v14M40 373h14m-7-7v14M466 373h14m-7-7v14"/>
-<!-- Interlocking pieces have separate inner faces. Keep these in back-to-front order and match offsets across each piece. -->
-<g style="--x:26px;--y:5px">
-<polygon fill="#d1d2cc" points="398,309 352,335 352,283 398,257"/>
-<polygon fill="#eeeae0" points="352,335 214,257 214,205 352,283"/>
-<polygon fill="#fffef6" points="260,179 398,257 352,283 214,205"/>
-</g>
-<g style="--x:-14px;--y:21px">
-<polygon fill="#2444cb" points="306,309 260,335 260,283 306,257"/>
-</g>
-<g style="--x:57px;--y:27px">
-<polygon fill="#ed9c25" points="352,335 306,361 306,309 352,283"/>
-<polygon fill="#ffcc42" points="306,361 260,335 260,283 306,309"/>
-<polygon fill="#ffe584" points="306,257 352,283 306,309 260,283"/>
-</g>
-<g style="--x:-14px;--y:21px">
-<polygon fill="#2444cb" points="306,361 260,387 260,335 306,309"/>
-<polygon fill="#4064fa" points="260,387 122,309 122,257 260,335"/>
-<polygon fill="#668aff" points="214,205 306,257 260,283 306,309 260,335 122,257"/>
-</g>
-<g style="--x:-58px;--y:-24px">
-<polygon fill="#ed9c25" points="306,205 168,283 168,231 306,153"/>
-<polygon fill="#ffcc42" points="168,283 122,257 122,205 168,231"/>
-<polygon fill="#ffe584" points="260,127 306,153 168,231 122,205"/>
-</g>
-<g style="--x:0px;--y:0px">
-<polygon fill="#d1d2cc" points="306,257 260,283 260,231 306,205"/>
-</g>
-<g style="--x:59px;--y:-22px">
-<polygon fill="#21a385" points="398,257 306,309 306,257 398,205"/>
-<polygon fill="#47c59f" points="306,309 260,283 260,231 306,257"/>
-<polygon fill="#47c59f" points="306,257 260,231 260,179 306,205"/>
-<polygon fill="#89e1bf" points="306,153 398,205 306,257 260,231 306,205 260,179"/>
-</g>
-<g style="--x:0px;--y:0px">
-<polygon fill="#eeeae0" points="260,283 214,257 214,205 260,231"/>
-<polygon fill="#fffef6" points="260,179 306,205 260,231 214,205"/>
-</g>
-<g style="--x:13px;--y:34px">
-<polygon fill="#e44e33" points="306,309 260,335 260,283 306,257"/>
-<polygon fill="#ff7053" points="260,335 168,283 168,231 260,283"/>
-<polygon fill="#ff987c" points="214,205 306,257 260,283 168,231"/>
-</g>
-<g style="--x:-18px;--y:-57px">
-<polygon fill="#2444cb" points="352,179 306,205 306,153 352,127"/>
-<polygon fill="#4064fa" points="306,205 260,179 260,127 306,153"/>
-<polygon fill="#2444cb" points="260,179 214,205 214,153 260,127"/>
-<polygon fill="#4064fa" points="214,205 168,179 168,127 214,153"/>
-<polygon fill="#668aff" points="260,75 352,127 306,153 260,127 214,153 168,127"/>
-</g>
-<g style="--x:58px;--y:-47px">
-<polygon fill="#e44e33" points="398,205 352,231 352,179 398,153"/>
-<polygon fill="#ff7053" points="352,231 306,205 306,153 352,179"/>
-<polygon fill="#ff987c" points="352,127 398,153 352,179 306,153"/>
-</g>
-<g style="--x:-44px;--y:-12px">
-<polygon fill="#21a385" points="260,231 214,257 214,205 260,179"/>
-</g>
-<g style="--x:17px;--y:-18px">
-<polygon fill="#d1d2cc" points="352,231 260,283 260,231 352,179"/>
-<polygon fill="#eeeae0" points="260,283 214,257 214,205 260,231"/>
-<polygon fill="#eeeae0" points="260,231 214,205 214,153 260,179"/>
-<polygon fill="#fffef6" points="260,127 352,179 260,231 214,205 260,179 214,153"/>
-</g>
-<g style="--x:-44px;--y:-12px">
-<polygon fill="#47c59f" points="214,257 122,205 122,153 214,205"/>
-<polygon fill="#89e1bf" points="168,127 260,179 214,205 122,153"/>
-</g>
-</svg>
-<span class="hint">Assemble</span>
-</button>
+<div class="puzzle">
+<div class="portrait"><img src="/portraits.webp" alt="Cartoon portrait of Tim Caswell"></div>
+<canvas hidden tabindex="0" aria-label="Cube with six cartoon portraits of Tim. Drag or use arrow keys to spin. Press Home to reset the view."></canvas>
+<div class="controls" hidden>
+<span>Drag to spin</span>
+<button type="button">Scramble</button>
+<button type="button" disabled>Solve</button>
+</div>
+</div>
 <script src="/puzzle.js" defer></script>
 
 <section>
