@@ -2,10 +2,18 @@
 title: About me
 ---
 
-I’m Tim Caswell. I made up the name [creationix](https://github.com/creationix) by putting two things I love together. **Creation** is the joy of making things. **-ix** is my nod to technology, especially open source software.
+I’m Tim Caswell. I’m a maker.
 
-I’m a platform engineer. Building the tools is as much a part of the fun for me as making things with them.
+I’ve worked as a graphic designer and taught origami classes. When I worked in construction, my favorite jobs were framing, running new electrical circuits and painting. I still design the occasional board game or card game.
 
-In 2016 I [wrote about moving to the country](/moving-from-the-city-to-the-country/). I wanted a place to tell stories about gardens and construction, experiments with solar power, and the occasional bit of programming. I described myself as a software developer by trade, creator by nature. That still fits.
+So why do I make software for a living? Of all the ways I like to make things, software is the most accessible to me. It also pays well, and I’ve got a large family to feed.
 
-Today I share games and tools as I build them at [Revision Studio](https://revision.studio/). Here you can [follow an idea across projects](/projects/) or [browse the writing](/writing/).
+These days I work as a platform engineer. I get as much enjoyment out of building the tools as I do out of making things with them. [Revision Studio](https://revision.studio/) is one of those tools. I used it to make this site.
+
+## Where the name comes from
+
+I put **creation** and **-ix** together to make [creationix](https://github.com/creationix). The first part is what I love to do. The ending is a nod to technology, especially open source software.
+
+In 2016, when I [wrote about moving to the country](/moving-from-the-city-to-the-country/), I called myself a “software developer by trade, creator by nature.” That still fits.
+
+[Explore my projects](/projects/) or [browse my writing](/writing/).
